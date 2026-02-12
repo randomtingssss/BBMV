@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine?</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", system-ui, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 40px 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      max-width: 90%;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .timer {
+      display: none;
+      font-size: 0.95rem;
+      color: #555;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 12px 32px;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      background: #ff4d6d;
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+    }
+
+    /* Floating cute texts */
+    .float-text {
+      position: absolute;
+      font-size: 0.95rem;
+      color: rgba(176, 38, 63, 0.9);
+      animation: floatText linear forwards;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes floatText {
+      0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.9);
+      }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translateY(-40px) scale(1.05);
+      }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1 id="question">Will you be my valentine?</h1>
+    <button id="noBtn">No</button>
+
+    <div class="timer" id="timer">
+      <strong>time we’ve been annoying each other 😌</strong><br>
+      <span id="timerValue"></span>
+    </div>
+  </div>
+
+  <script>
+    const question = document.getElementById("question");
+    const noBtn = document.getElementById("noBtn");
+    const timerBox = document.getElementById("timer");
+    const timerValue = document.getElementById("timerValue");
+
+    const startDate = new Date(2024, 9, 27, 18, 0, 0);
+
+    function updateTimer() {
+      const now = new Date();
+
+      let years = now.getFullYear() - startDate.getFullYear();
+      let months = now.getMonth() - startDate.getMonth();
+      let days = now.getDate() - startDate.getDate();
+      let hours = now.getHours() - startDate.getHours();
+      let minutes = now.getMinutes() - startDate.getMinutes();
+
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        days += prevMonthDays;
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      timerValue.innerHTML =
+        `${years} years ${months} months ${days} days ${hours} hours ${minutes} minutes ❤️`;
+    }
+
+    setInterval(updateTimer, 1000);
+
+    const cuteTexts = [
+      "pyaaru pyaaru bebdu",
+      "pagal baby",
+      "my num num",
+      "bebdaa oo bebdaa"
+    ];
+
+    function createFloatingText() {
+      const text = document.createElement("div");
+      text.classList.add("float-text");
+      text.innerText = cuteTexts[Math.floor(Math.random() * cuteTexts.length)];
+      text.style.left = Math.random() * 100 + "vw";
+      text.style.top = Math.random() * 100 + "vh";
+      text.style.animationDuration = 4 + Math.random() * 3 + "s";
+      text.style.fontSize = 0.85 + Math.random() * 0.5 + "rem";
+      document.body.appendChild(text);
+      setTimeout(() => text.remove(), 7000);
+    }
+
+    setInterval(createFloatingText, 600);
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 500);
+
+    noBtn.addEventListener("click", () => {
+      question.innerHTML =
+        "hehehe, you have no choice.<br><br>" +
+        "Soch lena teko Sunday kya khaana h bebdaaaaa...<br><br>" +
+        "I to love you ❤️";
+
+      noBtn.style.display = "none";
+      timerBox.style.display = "block";
+      updateTimer();
+    });
+  </script>
+
+</body>
+</html>
