@@ -25,85 +25,75 @@
     .container {
       position: relative;
       z-index: 3;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 40px 30px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
       max-width: 90%;
+      text-align: center;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 248, 246, 0.96),
+        rgba(255, 232, 236, 0.96)
+      );
+      padding: 46px 38px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 182, 193, 0.45);
+      box-shadow:
+        0 28px 55px rgba(255, 105, 135, 0.28),
+        inset 0 0 35px rgba(255, 255, 255, 0.65);
     }
 
-    h1 {
+    h1,
+    .timer,
+    .timer span,
+    .timer strong {
       font-size: 1.9rem;
+      line-height: 1.6;
       color: #333;
-      margin-bottom: 15px;
-      line-height: 1.4;
+      font-weight: 500;
     }
 
     .timer {
       display: none;
-      font-size: 0.95rem;
-      color: #555;
-      margin-top: 20px;
+      margin-top: 26px;
+    }
+
+    .flowers-link {
+      display: none;
+      margin-top: 22px;
+      font-size: 1.9rem;
+      color: #b8325a;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .flowers-link:hover {
+      transform: scale(1.05);
+      color: #8f2144;
     }
 
     button {
-      padding: 12px 32px;
+      padding: 12px 36px;
       font-size: 1.1rem;
       border: none;
       border-radius: 999px;
       cursor: pointer;
-      background: #ff4d6d;
+      background: linear-gradient(135deg, #ff4d6d, #ff758f);
       color: white;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 14px;
+      box-shadow: 0 10px 25px rgba(255, 77, 109, 0.35);
     }
 
-    button:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
-    }
-
-    /* Floating cute texts */
-    .float-text {
-      position: absolute;
-      font-size: 0.95rem;
-      color: rgba(176, 38, 63, 0.9);
-      animation: floatText linear forwards;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    @keyframes floatText {
-      0% {
-        opacity: 0;
-        transform: translateY(20px) scale(0.9);
-      }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% {
-        opacity: 0;
-        transform: translateY(-40px) scale(1.05);
-      }
-    }
-
-    /* Floating hearts */
     .heart {
       position: absolute;
       bottom: -20px;
       font-size: 18px;
       animation: floatUp linear infinite;
       opacity: 0.6;
+      pointer-events: none;
     }
 
     @keyframes floatUp {
-      from {
-        transform: translateY(0) scale(1);
-        opacity: 1;
-      }
-      to {
-        transform: translateY(-110vh) scale(1.4);
-        opacity: 0;
-      }
+      from { transform: translateY(0) scale(1); opacity: 1; }
+      to { transform: translateY(-110vh) scale(1.4); opacity: 0; }
     }
   </style>
 </head>
@@ -118,6 +108,10 @@
       <strong>time we’ve been annoying each other 😌</strong><br>
       <span id="timerValue"></span>
     </div>
+
+    <div class="flowers-link" id="flowersLink">
+      here are flowers for my bebdu 🌸
+    </div>
   </div>
 
   <script>
@@ -125,65 +119,47 @@
     const noBtn = document.getElementById("noBtn");
     const timerBox = document.getElementById("timer");
     const timerValue = document.getElementById("timerValue");
+    const flowersLink = document.getElementById("flowersLink");
 
     const startDate = new Date(2024, 9, 27, 18, 0, 0);
 
     function updateTimer() {
       const now = new Date();
 
-      let years = now.getFullYear() - startDate.getFullYear();
-      let months = now.getMonth() - startDate.getMonth();
-      let days = now.getDate() - startDate.getDate();
-      let hours = now.getHours() - startDate.getHours();
-      let minutes = now.getMinutes() - startDate.getMinutes();
+      let y = now.getFullYear() - startDate.getFullYear();
+      let m = now.getMonth() - startDate.getMonth();
+      let d = now.getDate() - startDate.getDate();
+      let h = now.getHours() - startDate.getHours();
+      let min = now.getMinutes() - startDate.getMinutes();
 
-      if (minutes < 0) { minutes += 60; hours--; }
-      if (hours < 0) { hours += 24; days--; }
-      if (days < 0) {
-        const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
-        days += prevMonthDays;
-        months--;
+      if (min < 0) { min += 60; h--; }
+      if (h < 0) { h += 24; d--; }
+      if (d < 0) {
+        d += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        m--;
       }
-      if (months < 0) { months += 12; years--; }
+      if (m < 0) { m += 12; y--; }
 
       timerValue.innerHTML =
-        `${years} years ${months} months ${days} days ${hours} hours ${minutes} minutes ❤️`;
+        `${y} years ${m} months ${d} days ${h} hours ${min} minutes<br>` +
+        `and I love you more than how much I was loving you a second ago ❤️`;
     }
 
     setInterval(updateTimer, 1000);
 
-    const cuteTexts = [
-      "pyaaru pyaaru bebdu",
-      "pagal baby",
-      "my num num",
-      "bebdaa oo bebdaa"
-    ];
+    const floatEmojis = ["❤️", "😘", "🎈"];
 
-    function createFloatingText() {
-      const text = document.createElement("div");
-      text.classList.add("float-text");
-      text.innerText = cuteTexts[Math.floor(Math.random() * cuteTexts.length)];
-      text.style.left = Math.random() * 100 + "vw";
-      text.style.top = Math.random() * 100 + "vh";
-      text.style.animationDuration = 4 + Math.random() * 3 + "s";
-      text.style.fontSize = 0.85 + Math.random() * 0.5 + "rem";
-      document.body.appendChild(text);
-      setTimeout(() => text.remove(), 7000);
+    function createFloatingEmoji() {
+      const el = document.createElement("div");
+      el.classList.add("heart");
+      el.innerHTML = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (5 + Math.random() * 4) + "s";
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 9000);
     }
 
-    setInterval(createFloatingText, 600);
-
-    function createHeart() {
-      const heart = document.createElement("div");
-      heart.classList.add("heart");
-      heart.innerHTML = "❤️";
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.animationDuration = 4 + Math.random() * 4 + "s";
-      document.body.appendChild(heart);
-      setTimeout(() => heart.remove(), 8000);
-    }
-
-    setInterval(createHeart, 500);
+    setInterval(createFloatingEmoji, 500);
 
     noBtn.addEventListener("click", () => {
       question.innerHTML =
@@ -193,7 +169,12 @@
 
       noBtn.style.display = "none";
       timerBox.style.display = "block";
+      flowersLink.style.display = "block";
       updateTimer();
+    });
+
+    flowersLink.addEventListener("click", () => {
+      window.open("flowers.html", "_blank");
     });
   </script>
 
