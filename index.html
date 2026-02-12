@@ -82,6 +82,24 @@
       box-shadow: 0 10px 25px rgba(255, 77, 109, 0.35);
     }
 
+    /* floating pyaaru texts */
+    .float-text {
+      position: absolute;
+      font-size: 1.9rem;
+      color: rgba(176, 38, 63, 0.9);
+      animation: floatText linear forwards;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    @keyframes floatText {
+      0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(-40px) scale(1.05); }
+    }
+
+    /* floating emojis */
     .heart {
       position: absolute;
       bottom: -20px;
@@ -121,6 +139,7 @@
     const timerValue = document.getElementById("timerValue");
     const flowersLink = document.getElementById("flowersLink");
 
+    /* -------- TIMER -------- */
     const startDate = new Date(2024, 9, 27, 18, 0, 0);
 
     function updateTimer() {
@@ -147,20 +166,59 @@
 
     setInterval(updateTimer, 1000);
 
+    /* -------- FLOATING PYAAARU TEXTS -------- */
+    const cuteTexts = [
+      "pyaaru pyaaru bebdu",
+      "pagal baby",
+      "my num bum",
+      "bebdaa oo bebdaa",
+      "my bebdu ❤️"
+    ];
+
+    function createFloatingText() {
+      if (timerBox.style.display === "block") return;
+
+      const text = document.createElement("div");
+      text.classList.add("float-text");
+      text.innerText = cuteTexts[Math.floor(Math.random() * cuteTexts.length)];
+      text.style.left = Math.random() * 100 + "vw";
+      text.style.top = Math.random() * 100 + "vh";
+      text.style.animationDuration = 4 + Math.random() * 3 + "s";
+
+      document.body.appendChild(text);
+      setTimeout(() => text.remove(), 7000);
+    }
+
+    setInterval(createFloatingText, 600);
+
+    /* -------- FLOATING EMOJIS -------- */
     const floatEmojis = ["❤️", "😘", "🎈"];
 
     function createFloatingEmoji() {
       const el = document.createElement("div");
       el.classList.add("heart");
-      el.innerHTML = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+
+      const emoji = floatEmojis[Math.floor(Math.random() * floatEmojis.length)];
+      el.innerHTML = emoji;
+
       el.style.left = Math.random() * 100 + "vw";
-      el.style.animationDuration = (5 + Math.random() * 4) + "s";
+
+      let duration = 5 + Math.random() * 4;
+      let size = 18;
+
+      if (emoji === "😘") size = 16;
+      if (emoji === "🎈") duration = 6 + Math.random() * 4;
+
+      el.style.fontSize = size + "px";
+      el.style.animationDuration = duration + "s";
+
       document.body.appendChild(el);
       setTimeout(() => el.remove(), 9000);
     }
 
     setInterval(createFloatingEmoji, 500);
 
+    /* -------- CLICK -------- */
     noBtn.addEventListener("click", () => {
       question.innerHTML =
         "hehehe, you have no choice.<br><br>" +
